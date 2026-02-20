@@ -1,13 +1,22 @@
+"use client"
 import SectionHeader from '@/components/SectionHeader';
+import { link } from 'fs';
 import { Award, ShieldCheck, Target, ExternalLink } from 'lucide-react';
 
 const HOF_TARGETS = [
-  { name: "Google", date: "2024-05", severity: "Medium", type: "VDP" },
-  { name: "Microsoft", date: "2024-03", severity: "High", type: "Bounty" },
-  { name: "Twitter / X", date: "2023-11", severity: "Low", type: "VDP" },
-  { name: "Meta", date: "2023-08", severity: "Critical", type: "Bounty" },
-  { name: "GitHub", date: "2023-05", severity: "High", type: "Bounty" },
-  { name: "Uber", date: "2023-02", severity: "Medium", type: "VDP" },
+  { name: "Reddit", date: "2025-01", severity: "High", type: "Bounty",link:"https://hackerone.com/0xRahim" },
+  { name: "Netlify", date: "2024-11", severity: "Critical", type: "Bounty",link:"https://hackerone.com/0xRahim" },
+  { name: "Notion Labs, Inc.", date: "2024-09", severity: "High", type: "Bounty",link:"https://hackerone.com/0xRahim" },
+  { name: "CBRE", date: "2025-02", severity: "Medium", type: "VDP",link:"https://hackerone.com/0xRahim" },
+  { name: "Glovo", date: "2024-12", severity: "Medium", type: "Bounty" ,link:"https://hackerone.com/0xRahim"},
+  { name: "Superhuman (formerly Grammarly)", date: "2024-10", severity: "High", type: "Bounty",link:"https://hackerone.com/0xRahim" },
+  { name: "Inspectorio", date: "2025-03", severity: "Medium", type: "VDP",link:"https://hackerone.com/0xRahim" },
+  { name: "Private Program (Confidential)", date: "2024-08", severity: "Medium", type: "Bounty",link:"https://hackerone.com/0xRahim" },
+  { name: "Private Program (Confidential)", date: "2025-04", severity: "High", type: "VDP",link:"https://hackerone.com/0xRahim" },
+  { name: "Private Program (Confidential)", date: "2024-07", severity: "Low", type: "VDP",link:"https://hackerone.com/0xRahim" },
+  { name: "DODO Cross-Chain DEX", date: "2025-06", severity: "High", type: "Web3 Audit" ,link:"https://solodit.cyfrin.io/?u=rahim7x"},
+  { name: "Autonomint ", date: "2024-12", severity: "High", type: "Web3 Audit" ,link:"https://solodit.cyfrin.io/?u=rahim7x"},
+  { name: "Oku Trade", date: "2024-12", severity: "High", type: "Web3 Audit",link:"https://solodit.cyfrin.io/?u=rahim7x" }
 ];
 
 export default function HallOfFame() {
@@ -31,15 +40,15 @@ export default function HallOfFame() {
         <div className="p-6 grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="space-y-1">
             <div className="text-[#C778DD] flex items-center gap-2"><Target size={16}/> <span className="text-xs uppercase">Targets</span></div>
-            <div className="text-2xl font-bold text-white">42</div>
+            <div className="text-2xl font-bold text-white">28</div>
           </div>
           <div className="space-y-1">
             <div className="text-[#C778DD] flex items-center gap-2"><ShieldCheck size={16}/> <span className="text-xs uppercase">Secured</span></div>
-            <div className="text-2xl font-bold text-white">12</div>
+            <div className="text-2xl font-bold text-white">13</div>
           </div>
           <div className="space-y-1">
-            <div className="text-[#C778DD] flex items-center gap-2"><Award size={16}/> <span className="text-xs uppercase">Rank</span></div>
-            <div className="text-2xl font-bold text-white">#1337</div>
+            <div className="text-[#C778DD] flex items-center gap-2"><Award size={16}/> <span className="text-xs uppercase">Reputation</span></div>
+            <div className="text-2xl font-bold text-white">#350</div>
           </div>
           <div className="space-y-1">
             <div className="text-[#C778DD] flex items-center gap-2 font-mono text-xs uppercase">Uptime</div>
@@ -73,7 +82,7 @@ export default function HallOfFame() {
                   <h4 className="text-xl text-white font-medium">{company.name}</h4>
                   <p className="text-sm text-[#ABB2BF]">{company.type} Program</p>
                 </div>
-                <button className="p-2 border border-transparent hover:border-[#C778DD] text-[#ABB2BF] hover:text-white transition-colors">
+                <button className="p-2 border border-transparent hover:border-[#C778DD] text-[#ABB2BF] hover:text-white transition-colors" onClick={() => window.open(company.link, '_blank')}>
                   <ExternalLink size={18} />
                 </button>
               </div>
@@ -83,6 +92,7 @@ export default function HallOfFame() {
       </section>
 
       {/* --- HONORABLE MENTIONS --- */}
+      {/*
       <section>
         <h3 className="text-2xl text-white mb-8 font-medium">
           <span className="text-[#C778DD]">#</span>honorable-mentions
@@ -97,6 +107,7 @@ export default function HallOfFame() {
            - Educational Platforms (Logic Flaws)
         </div>
       </section>
+      */}
     </div>
   );
 }
