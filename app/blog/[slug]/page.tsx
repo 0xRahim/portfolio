@@ -2,6 +2,7 @@ import { getPostBySlug, getAllPosts } from '@/lib/blogs';
 import ReactMarkdown from 'react-markdown';
 import SectionHeader from '@/components/SectionHeader';
 import Link from 'next/link';
+import rehypeRaw from 'rehype-raw';
 
 // Generate static params for lightning fast performance
 export async function generateStaticParams() {
@@ -70,7 +71,7 @@ export default async function BlogPost({ params }: Props) {
         prose-code:text-[#C778DD] prose-code:bg-[#ABB2BF]/10 prose-code:p-1
         prose-pre:border prose-pre:border-[#ABB2BF] prose-pre:bg-[#1e2127]"
       >
-        <ReactMarkdown>{post.content}</ReactMarkdown>
+        <ReactMarkdown  rehypePlugins={[rehypeRaw]}>{post.content}</ReactMarkdown>
       </div>
     </article>
   );
