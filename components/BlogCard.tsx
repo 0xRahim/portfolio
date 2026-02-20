@@ -31,7 +31,7 @@ interface BlogCardProps {
           <p className="text-sm text-[#ABB2BF] mb-6 flex-grow">{description}</p>
           
           <div className="flex">
-            <button className="border border-[#C778DD] px-4 py-1 text-sm text-white hover:bg-[#C778DD]/10 transition-colors">
+            <button className="border border-[#C778DD] px-4 py-1 text-sm text-white hover:bg-[#C778DD]/10 transition-colors" onClick={() => window.location.href = `/blog/${slug}`}>
               Read more {"<~>"}
             </button>
           </div>

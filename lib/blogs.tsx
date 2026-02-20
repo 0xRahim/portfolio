@@ -3,32 +3,54 @@ import path from 'path';
 import matter from 'gray-matter';
 
 const postsDirectory = path.join(process.cwd(), 'content/blogs');
+
+/**
+ * Fetches all posts for the blog list page
+ */
 export function getAllPosts() {
-  const fileNames = fs.readdirSync(postsDirectory);
-  const allPostsData = fileNames.map((fileName) => {
-    const slug = fileName.replace(/\.md$/, '');
-    const fullPath = path.join(postsDirectory, fileName);
-    console.log(fullPath);
+  const filenames = fs.readdirSync(postsDirectory);
+
+  const posts = filenames
+    .filter((filename) => filename.endsWith('.md'))
+    .map((filename) => {
+      const filePath = path.join(postsDirectory, filename);
+      const fileContents = fs.readFileSync(filePath, 'utf8');
+      const { data } = matter(fileContents);
+
+      return {
+        slug: filename.replace(/\.md$/, ''),
+        title: data.title || "Untitled",
+        date: data.date || "2024-01-01",
+        description: data.description || "",
+        tags: data.tags || [],
+        thumbnail: data.thumbnail || "/images/placeholder.png",
+      };
+    });
+
+  return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+/**
+ * Fetches a single post by its slug for the individual post page
+ */
+export function getPostBySlug(slug: string) {
+  try {
+    const fullPath = path.join(postsDirectory, `${slug}.md`);
     const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const { data } = matter(fileContents);
+    
+    const { data, content } = matter(fileContents);
 
     return {
       slug,
-      ...(data as { title: string; date: string; description: string; tags: string[]; thumbnail: string }),
+      content,
+      title: data.title || "Untitled",
+      date: data.date || "",
+      description: data.description || "",
+      tags: data.tags || [],
+      thumbnail: data.thumbnail || "",
     };
-  });
-
-  return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
-}
-
-export function getPostBySlug(slug: string) {
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
-  const { data, content } = matter(fileContents);
-
-  return {
-    slug,
-    content,
-    ...(data as { title: string; date: string; description: string; tags: string[]; thumbnail: string }),
-  };
+  } catch (e) {
+    console.error(`Error loading post: ${slug}`, e);
+    return null;
+  }
 }
