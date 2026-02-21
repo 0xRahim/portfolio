@@ -11,9 +11,9 @@ interface BlogCardProps {
       <div className="border border-[#ABB2BF] hover:border-[#C778DD] transition-colors group bg-[#282C33] flex flex-col h-full">
         {/* 1. Image Preview Section */}
         <div className="h-40 bg-[#333] border-b border-[#ABB2BF] overflow-hidden">
-          <div className="w-full h-full bg-gradient-to-br from-[#C778DD]/20 to-transparent flex items-center justify-center text-xs opacity-50 group-hover:opacity-80 transition-opacity">
+          <div className="w-full h-full bg-gradient-to-br from-[#C778DD]/20 to-transparent flex items-center justify-center text-xs opacity-100 group-hover:opacity-80 transition-opacity">
             {/* You can replace this with an <img> tag later */}
-            BLOG_THUMBNAIL
+            <img src={`/images/blog/${slug}.png`} alt="Project Banner" className="w-full h-full object-cover" />
           </div>
         </div>
   

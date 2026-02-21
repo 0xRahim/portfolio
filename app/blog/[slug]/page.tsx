@@ -44,7 +44,7 @@ export default async function BlogPost({ params }: Props) {
         <div className="flex gap-4 text-sm text-[#ABB2BF]">
           <span>{post.date}</span>
           <div className="flex gap-2">
-            {post.tags.map((tag) => (
+            {post.tags.map((tag:any) => (
               <span key={tag} className="text-[#C778DD]">
                 #{tag}
               </span>
@@ -59,7 +59,7 @@ export default async function BlogPost({ params }: Props) {
         <img
           src={post.thumbnail}
           alt={post.title}
-          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+          className="w-full h-full object-cover   transition-all duration-500"
         />
       </div>
 

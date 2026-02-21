@@ -16,6 +16,8 @@ export function getAllPosts() {
       const filePath = path.join(postsDirectory, filename);
       const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data } = matter(fileContents);
+      console.log(data);
+
 
       return {
         slug: filename.replace(/\.md$/, ''),
