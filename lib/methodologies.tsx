@@ -86,3 +86,16 @@ export function getMethodologyContent(slug: string, filePath: string) {
     return null;
   }
 }
+
+/**
+ * NEW: Fetches all slug names (folder names) for generateStaticParams
+ * Used by app/methodology/[slug]/page.tsx
+ */
+export function getAllMethodologySlugs() {
+  if (!fs.existsSync(baseDir)) return [];
+
+  // Read the directory and filter for folders only
+  return fs.readdirSync(baseDir).filter(item => 
+    fs.statSync(path.join(baseDir, item)).isDirectory()
+  );
+}
