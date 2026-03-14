@@ -25,7 +25,7 @@ export function getAllPosts() {
         date: data.date || "2024-01-01",
         description: data.description || "",
         tags: data.tags || [],
-        thumbnail: data.thumbnail || "/images/placeholder.png",
+        thumbnail: data.thumbnail || "./images/placeholder.png",
       };
     });
 

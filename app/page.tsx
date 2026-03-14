@@ -40,7 +40,7 @@ export default function Home() {
 
           <div className="relative z-10 w-full max-w-sm">
             <img
-              src="/images/hero-image.png" // Replace with your image
+              src="./images/hero-image.png" // Replace with your image
               alt="0xRahim"
               className="w-full border-b border-[#C778DD]" // className="w-full grayscale filter border-b border-[#C778DD]" 
             />
@@ -67,28 +67,28 @@ export default function Home() {
 
       {/* --- PROJECTS PREVIEW --- */}
       <section>
-        <SectionHeader title="projects" link="/projects" />
+        <SectionHeader title="projects" link="#projects" />
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           <ProjectCard
             title="Phrase"
             tags={['Python', 'Shell', 'SQLite']}
             desc="Phrase CLI Password Manager"
             links="http://github.com/0xRahim/phrase"
-            banner="/images/phrase-banner.png"
+            banner="./images/phrase-banner.png"
           />
           <ProjectCard
             title="Argus"
             tags={['HTML', 'Javascript', 'Firebase']}
             desc="Detect OOB SSRF , BXX with ARGUS"
             links="http://github.com/0xRahim/argus"
-            banner="/images/argus-banner.png"
+            banner="./images/argus-banner.png"
           />
           <ProjectCard
             title="MOCHA"
             tags={['Electron', 'NextJs', 'Aria2']}
             desc="Torrent video organizer and streamer"
             links="http://github.com/0xRahim/mocha"
-            banner="/images/mocha-image.png"
+            banner="./images/mocha-image.png"
           />
         </div>
       </section>
@@ -164,7 +164,7 @@ export default function Home() {
 
           <div className="relative flex justify-center">
             <img
-              src="/images/about-preview.png"
+              src="./images/about-preview.png"
               alt="Rahim (0xRahim) portrait"
               className="w-72 border-b border-[#C778DD]"
             />

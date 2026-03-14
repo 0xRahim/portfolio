@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import SectionHeader from '@/components/SectionHeader';
 import Link from 'next/link';
 import rehypeRaw from 'rehype-raw';
-
+export const dynamic = 'force-static'
 // Generate static params for lightning fast performance
 export async function generateStaticParams() {
   const posts = getAllPosts();
